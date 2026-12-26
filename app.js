@@ -630,6 +630,10 @@
         <span class="pill pill-hot" style="margin-bottom:10px;">${active.badge}</span>
         <h3 style="font-family:var(--font-serif); font-size:23px; margin-bottom:8px;">${active.title}</h3>
         <p style="font-size:15.2px; color:var(--text); line-height:1.6;">${active.prompt}</p>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-primary" id="case-reveal-all">Show All Steps</button>
+          <button class="btn-secondary" id="case-hide-all">Hide Steps (Self-Test)</button>
+        </div>
       </div>
 
       <div class="case-grid">
@@ -641,12 +645,19 @@
             </div>
           ` : ''}
 
-          ${active.steps.map((s) => `
-            <div class="case-step" style="margin:0;">
-              <div class="case-step-num">${s.label}</div>
-              <div class="case-step-body">${s.content}</div>
-            </div>
-          `).join('')}
+          ${active.steps.map((s, sIdx) => {
+            const key = `${active.id}-${sIdx}`;
+            const open = state.revealedSteps.has(key);
+            return `
+              <div class="case-step" style="margin:0;">
+                <div class="case-step-head">
+                  <div class="case-step-num">${s.label}</div>
+                  <button class="q-toggle" data-step="${key}">${open ? 'Hide Step' : 'Show Step'}</button>
+                </div>
+                ${open ? `<div class="case-step-body">${s.content}</div>` : `<p style="margin:8px 0 0; font-size:13px; color:var(--text-soft);">Think through this step aloud before showing.</p>`}
+              </div>
+            `;
+          }).join('')}
 
           ${cn ? `
             <section class="case-model-answer" aria-label="Full 20-mark model answer">
@@ -703,6 +714,22 @@
     });
     contentEl.querySelectorAll('[data-nav]').forEach(btn => {
       btn.addEventListener('click', () => navigate(btn.dataset.nav));
+    });
+    contentEl.querySelectorAll('[data-step]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.step;
+        if (state.revealedSteps.has(k)) state.revealedSteps.delete(k);
+        else state.revealedSteps.add(k);
+        renderCaseLab();
+      });
+    });
+    document.getElementById('case-reveal-all').addEventListener('click', () => {
+      active.steps.forEach((_, sIdx) => state.revealedSteps.add(`${active.id}-${sIdx}`));
+      renderCaseLab();
+    });
+    document.getElementById('case-hide-all').addEventListener('click', () => {
+      active.steps.forEach((_, sIdx) => state.revealedSteps.delete(`${active.id}-${sIdx}`));
+      renderCaseLab();
     });
   }
 
