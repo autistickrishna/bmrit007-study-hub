@@ -11,7 +11,7 @@
     expandedQ: new Set(DATA.questions.map(q => q.n)),
     qFilters: { unit: 'all', btl: 'all', marks: 'all', status: 'all' },
     activeCaseId: DATA.caseLab[0].id,
-    revealedSteps: new Set(),
+    revealedSteps: new Set(DATA.caseLab.flatMap(c => c.steps.map((_, i) => `${c.id}-${i}`))),
     flash: { unit: 'all', onlyUnmastered: false, deck: [], index: 0, flipped: false }
   };
 
@@ -605,13 +605,18 @@
   }
 
   function renderCaseLab() {
-    const active = DATA.caseLab.find(c => c.id === state.activeCaseId) || DATA.caseLab[0];
+    const idx = Math.max(0, DATA.caseLab.findIndex(c => c.id === state.activeCaseId));
+    const active = DATA.caseLab[idx];
+    const prevCase = DATA.caseLab[idx - 1];
+    const nextCase = DATA.caseLab[idx + 1];
+    const cn = (window.CASELAB_NOTES && window.CASELAB_NOTES[active.id]) || null;
+    const vis = cn && window.getQuestionVisual ? window.getQuestionVisual(cn.visualQ) : null;
 
     contentEl.innerHTML = `
       <div class="hero">
-        <span class="eyebrow">Interactive 20-Mark HOT Simulator</span>
+        <span class="eyebrow">Complete 20-Mark HOT Simulator · ${idx + 1} of ${DATA.caseLab.length}</span>
         <h2>4-Box / 4-Layer Case Lab</h2>
-        <p class="lead">Pick a realistic exam scenario, pause to think through each layer yourself, then reveal the model reasoning step by step.</p>
+        <p class="lead">Every major clinical scenario — complete with its custom visual diagram, 4-step breakdown, full 20-mark model exam answer, VC teaching script, and examiner rubric.</p>
       </div>
 
       <div class="case-tabs">
@@ -620,54 +625,83 @@
         `).join('')}
       </div>
 
-      <div class="card" style="margin-bottom:20px; border-left:4px solid var(--accent);">
+      <div class="card" style="margin-bottom:18px; border-left:4px solid var(--accent);">
         <span class="pill pill-hot" style="margin-bottom:10px;">${active.badge}</span>
-        <h3 style="font-family:var(--font-serif); font-size:22px; margin-bottom:8px;">${active.title}</h3>
-        <p style="font-size:15px; color:var(--text);">${active.prompt}</p>
-        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn-primary" id="case-reveal-all">Reveal All Steps</button>
-          <button class="btn-secondary" id="case-hide-all">Hide Steps (Test Yourself)</button>
-        </div>
+        <h3 style="font-family:var(--font-serif); font-size:23px; margin-bottom:8px;">${active.title}</h3>
+        <p style="font-size:15.2px; color:var(--text); line-height:1.6;">${active.prompt}</p>
       </div>
 
-      ${active.steps.map((s, idx) => {
-        const key = `${active.id}-${idx}`;
-        const open = state.revealedSteps.has(key);
-        return `
-          <div class="case-step">
-            <div class="case-step-head">
-              <div>
-                <div class="case-step-num">${s.label}</div>
-              </div>
-              <button class="q-toggle" data-step="${key}">${open ? 'Hide Step' : 'Reveal Reasoning'}</button>
+      <div class="case-grid">
+        <div class="case-main-col">
+          ${vis ? `
+            <div class="q-visual-box" style="margin:0; background:var(--bg-elevated); padding:14px;">
+              ${vis.svg}
+              <div class="q-visual-caption">Case Visual Framework · ${vis.caption}</div>
             </div>
-            ${open ? `<div class="case-step-body">${s.content}</div>` : `<p style="margin:8px 0 0; font-size:13px; color:var(--text-soft);">Think through this step before revealing.</p>`}
-          </div>
-        `;
-      }).join('')}
+          ` : ''}
+
+          ${active.steps.map((s) => `
+            <div class="case-step" style="margin:0;">
+              <div class="case-step-num">${s.label}</div>
+              <div class="case-step-body">${s.content}</div>
+            </div>
+          `).join('')}
+
+          ${cn ? `
+            <section class="case-model-answer" aria-label="Full 20-mark model answer">
+              <div class="q-tailored-head">
+                <span class="q-tailored-title">Complete 20-Mark Model Exam Answer</span>
+                <span class="pill pill-hot">Ready to Study &amp; Teach</span>
+              </div>
+              <pre>${cn.modelAnswer}</pre>
+            </section>
+          ` : ''}
+        </div>
+
+        <aside class="case-side-col" aria-label="VC teaching and examiner rubric notes">
+          ${cn ? `
+            <div class="q-split-side">
+              <div class="q-side-header">VC Teaching &amp; Examiner Notes</div>
+              <div class="q-side-box">
+                <span class="q-side-label">⚖ Principles Tested</span>
+                <div class="case-principle-chips">
+                  ${cn.principles.map(p => `<span class="pill pill-co">${p}</span>`).join('')}
+                </div>
+              </div>
+              <div class="q-side-box trigger-box">
+                <span class="q-side-label">📜 Law / Protocol Anchor</span>
+                ${cn.lawRef}
+              </div>
+              <div class="q-side-box vc-box">
+                <span class="q-side-label">🎙 How to Explain on VC</span>
+                ${cn.vcSay}
+              </div>
+              <div class="q-side-box">
+                <span class="q-side-label">✓ How 20 Marks Are Scored</span>
+                <ul class="case-rubric-list">
+                  ${cn.rubric.map(r => `<li>${r}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          ` : ''}
+        </aside>
+      </div>
+
+      <div class="unit-pager">
+        ${prevCase ? `<button class="btn-secondary" data-case="${prevCase.id}">← ${prevCase.label}</button>` : `<button class="btn-secondary" data-nav="questions">← 50-Question Bank</button>`}
+        ${nextCase ? `<button class="btn-primary" data-case="${nextCase.id}">Next Case: ${nextCase.label} →</button>` : `<button class="btn-primary" data-nav="flashcards">Active Recall Cards →</button>`}
+      </div>
     `;
 
     contentEl.querySelectorAll('[data-case]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeCaseId = btn.dataset.case;
         renderCaseLab();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
-    contentEl.querySelectorAll('[data-step]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const k = btn.dataset.step;
-        if (state.revealedSteps.has(k)) state.revealedSteps.delete(k);
-        else state.revealedSteps.add(k);
-        renderCaseLab();
-      });
-    });
-    document.getElementById('case-reveal-all').addEventListener('click', () => {
-      active.steps.forEach((_, idx) => state.revealedSteps.add(`${active.id}-${idx}`));
-      renderCaseLab();
-    });
-    document.getElementById('case-hide-all').addEventListener('click', () => {
-      active.steps.forEach((_, idx) => state.revealedSteps.delete(`${active.id}-${idx}`));
-      renderCaseLab();
+    contentEl.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.nav));
     });
   }
 

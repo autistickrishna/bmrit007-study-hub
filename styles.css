@@ -1551,6 +1551,72 @@ body.teach-mode .vc-cue-box {
   }
 }
 
+.case-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.case-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.case-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 76px;
+}
+
+.case-model-answer {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.case-model-answer pre {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.64;
+  color: var(--text);
+}
+
+.case-rubric-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.case-rubric-list li {
+  margin-bottom: 5px;
+  font-size: 12.6px;
+  line-height: 1.45;
+}
+
+.case-principle-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+@media (max-width: 920px) {
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+  .case-side-col {
+    position: static;
+  }
+}
+
 /* Mobile Backdrop */
 .sidebar-backdrop {
   display: none;
