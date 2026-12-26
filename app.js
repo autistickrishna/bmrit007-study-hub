@@ -852,17 +852,7 @@
   }
 
   function renderCheatSheet() {
-    const mnemonics = [
-      { tag: 'Unit I · Ethics', name: '4 Principles', formula: 'Autonomy · Beneficence · Non-Maleficence · Justice' },
-      { tag: 'Unit I · Conduct', name: '6 Pillars', formula: 'Competence · Welfare First · Integrity · Respect · Privacy · Accountability' },
-      { tag: 'Unit I · Liability', name: 'The 4 Ds', formula: 'Duty → Dereliction (breach) → Direct Causation → Damages' },
-      { tag: 'Unit II · Consent', name: '5-Gate Test', formula: 'Capacity → Disclosure → Understanding → Voluntariness → Authorization' },
-      { tag: 'Unit III · MLC', name: 'TRAIT-P', formula: 'Trauma/RTA · Rape/abuse · Assault · Intoxication · Terminal/unnatural · Prof.' },
-      { tag: 'Unit III · Docs', name: 'A-C-T-I-O-N', formula: 'Accurate · Complete · Timely · Intact (no whitener) · Origin/Custody · Named' },
-      { tag: 'Unit III · Privacy', name: '3-Gate Release', formula: '1. Patient? → 2. Written Consent? → 3. Court Order / Law? → Else REFUSE' },
-      { tag: 'Unit IV · Safety', name: 'Swiss Cheese', formula: 'SOP (2-ID) → Checklist → Team Time-Out → Near-Miss caught before Sentinel' }
-    ];
-
+    const zp = window.ZERO_PREP_GUIDE;
     const contrasts = [
       ['Law vs. Ethics', 'Minimum enforceable floor (statutes/penalties)', 'Higher moral standard (what a good clinician owes)'],
       ['Negligence vs. Malpractice', 'Broader; usually unintentional breach (4 Ds)', 'Professional subset; gross, unethical, or willful breach/fraud'],
@@ -886,67 +876,58 @@
 
     contentEl.innerHTML = `
       <div class="hero" style="border-left:5px solid var(--warm);">
-        <span class="eyebrow" style="background:var(--warm-soft); color:var(--warm);">⚡ 15-Minute Emergency Survival Sheet</span>
-        <h2>Just Before Exam — Quick Master Guide</h2>
-        <p class="lead">Even if you study <strong>nothing else</strong>, read this single page from top to bottom. It compresses all 5 Units, every mnemonic, every contrast table, both exam templates, and all 50 question hooks onto one screen.</p>
+        <span class="eyebrow" style="background:var(--warm-soft); color:var(--warm);">⚡ Zero-Prep Standalone Exam Survival Manual</span>
+        <h2>Just Before Exam — Start Here Even If You Studied Nothing</h2>
+        <p class="lead">This single tab explains <strong>every single unit in plain English</strong> with real-life examples, fill-in-the-blank answer sheets for 10 &amp; 20 marks, a full plain-English glossary, red-pen traps, and direct links to all 50 full answers.</p>
       </div>
 
       <div class="section-block">
-        <h3 class="section-title">1. The Whole Subject in 3 Sentences</h3>
-        <div class="grid-3">
-          ${DATA.firstPrinciples.map(fp => `
-            <div class="card">
-              <span class="fp-tag">${fp.id}</span>
-              <h3>${fp.title}</h3>
-              <p>${fp.desc}</p>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-
-      <div class="section-block">
-        <h3 class="section-title">2. All 8 Must-Know Mnemonics</h3>
-        <div class="grid-2">
-          ${mnemonics.map(m => `
-            <div class="card" style="padding:14px 16px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-                <strong style="font-size:15px; color:var(--accent);">${m.name}</strong>
-                <span class="pill pill-co">${m.tag}</span>
+        <h3 class="section-title">1. Complete Plain-English Crash Course (Units I → V)</h3>
+        <p class="section-desc">Read these 5 cards slowly once (~12 minutes total). No prior studying needed — every term is explained plainly with an exam-ready example.</p>
+        ${zp.crashUnits.map(u => `
+          <article class="lesson-card" style="border-left:4px solid var(--accent);">
+            <div class="lesson-head" style="margin-bottom:10px;">
+              <div>
+                <span class="pill pill-co" style="margin-bottom:6px;">Unit ${u.roman} · ${u.co}</span>
+                <h3>${u.title}</h3>
               </div>
-              <p style="margin:0; font-size:13.5px; color:var(--text);">${m.formula}</p>
             </div>
-          `).join('')}
-        </div>
+            <div class="callout good" style="margin-top:0;">
+              <strong>The Big Idea in 1 Sentence</strong>
+              ${u.bigIdea}
+            </div>
+            <div class="grid-2" style="gap:12px; margin-top:12px;">
+              ${u.topics.map(t => `
+                <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:13px 15px;">
+                  <div style="font-weight:700; font-size:14.2px; color:var(--accent); margin-bottom:5px;">${t.name}</div>
+                  <p style="font-size:13.4px; line-height:1.54; margin:0 0 8px; color:var(--text); white-space:pre-line;">${t.plain}</p>
+                  <div style="font-size:12.4px; line-height:1.45; color:var(--text-muted); border-top:1px dashed var(--border-strong); padding-top:6px;">
+                    <strong style="color:var(--warm);">Exam Example:</strong> ${t.example}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        `).join('')}
       </div>
 
       <div class="section-block">
-        <h3 class="section-title">3. Universal Exam Answer Templates</h3>
+        <h3 class="section-title">2. Fill-in-the-Blank Exam Paper Templates</h3>
+        <p class="section-desc">Even if you blank out in the exam hall, copy these exact headings and fill them in.</p>
         <div class="grid-2">
           <div class="card" style="border-top:4px solid var(--success);">
             <span class="pill pill-lot" style="margin-bottom:8px;">10 Marks · Section A (LOT)</span>
-            <h3>4-Line Formula</h3>
-            <ol style="margin:8px 0 0; padding-left:18px; font-size:14px; line-height:1.6;">
-              <li><strong>Define from root problem</strong> (2 crisp lines).</li>
-              <li><strong>Draw 1 tiny mini-diagram</strong> (cross / flow / 3-bucket).</li>
-              <li><strong>Write 4–6 labeled bullet points</strong> using the mnemonic.</li>
-              <li><strong>End with a 1-line clinical example / takeaway</strong>.</li>
-            </ol>
+            <pre style="white-space:pre-wrap; font-family:var(--font-sans); font-size:13.6px; line-height:1.62; margin:6px 0 0; color:var(--text);">${zp.examFillIns.tenMark}</pre>
           </div>
           <div class="card" style="border-top:4px solid var(--warm);">
             <span class="pill pill-hot" style="margin-bottom:8px;">20 Marks · Section B (HOT / Case)</span>
-            <h3>4-Box Universal Solver</h3>
-            <ol style="margin:8px 0 0; padding-left:18px; font-size:14px; line-height:1.6;">
-              <li><strong>Box 1 — Facts &amp; Conflict:</strong> Name the exact tension/stakes.</li>
-              <li><strong>Box 2 — Principles:</strong> Autonomy, Beneficence, Non-Maleficence, Justice.</li>
-              <li><strong>Box 3 — Legal / Protocol Rule:</strong> 4 Ds / 5 Gates / A-C-T-I-O-N / THOTA / Release Gate.</li>
-              <li><strong>Box 4 — Action + Justification:</strong> Step-by-step fix + record/escalate.</li>
-            </ol>
+            <pre style="white-space:pre-wrap; font-family:var(--font-sans); font-size:13.6px; line-height:1.62; margin:6px 0 0; color:var(--text);">${zp.examFillIns.twentyMark}</pre>
           </div>
         </div>
       </div>
 
       <div class="section-block">
-        <h3 class="section-title">4. Must-Not-Confuse Contrast Table</h3>
+        <h3 class="section-title">3. Must-Not-Confuse Contrast Table</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Pair</th><th>First Concept</th><th>Second Concept</th></tr></thead>
@@ -958,29 +939,40 @@
       </div>
 
       <div class="section-block">
-        <h3 class="section-title">5. Top 8 Red-Pen Traps to Avoid</h3>
-        <div class="grid-2">
-          ${traps.map(t => `
-            <div class="callout warn" style="margin:0; font-size:13.5px;">${t}</div>
-          `).join('')}
+        <h3 class="section-title">4. Plain-English Glossary (All 17 Exam Terms Decoded)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th style="width:24%;">Term</th><th>What It Actually Means (No Jargon)</th></tr></thead>
+            <tbody>
+              ${zp.glossary.map(g => `<tr><td><strong>${g[0]}</strong></td><td>${g[1]}</td></tr>`).join('')}
+            </tbody>
+          </table>
         </div>
       </div>
 
       <div class="section-block">
-        <h3 class="section-title">6. Rapid-Fire 50-Question Index (All 5 Units)</h3>
-        <p class="section-desc">Cover the right column with your hand and say the answer aloud in 5 seconds per question.</p>
+        <h3 class="section-title">5. Top 8 Red-Pen Traps (Don’t Lose Free Marks)</h3>
+        <div class="grid-2">
+          ${traps.map(t => `<div class="callout warn" style="margin:0; font-size:13.5px;">${t}</div>`).join('')}
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title">6. All 50 Questions — Quick Lookup + Jump to Full Answer</h3>
+        <p class="section-desc">Read the 1-line hook right here, or click <strong>Full Answer →</strong> on any question to see its SVG diagram, complete answer, and side notes.</p>
         ${[1, 2, 3, 4, 5].map(u => {
           const qs = DATA.questions.filter(q => q.unit === u);
           return `
             <div class="table-wrap" style="margin-bottom:14px;">
               <table>
-                <thead><tr><th style="width:68px;">Unit ${['I','II','III','IV','V'][u-1]}</th><th>Question</th><th style="width:36%;">1-Line Answer Hook</th></tr></thead>
+                <thead><tr><th style="width:74px;">Unit ${['I','II','III','IV','V'][u-1]}</th><th>Question</th><th style="width:30%;">1-Line Answer Hook</th><th style="width:110px;">Open</th></tr></thead>
                 <tbody>
                   ${qs.map(q => `
                     <tr>
                       <td><strong>Q${q.n}</strong> <span style="font-size:11px; color:var(--text-soft);">(${q.marks}m)</span></td>
                       <td>${q.q}</td>
                       <td style="color:var(--accent); font-weight:500;">${q.trigger}</td>
+                      <td><button class="q-source-link" data-jump-q="${q.n}" style="margin:0;">Full Answer →</button></td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -990,6 +982,19 @@
         }).join('')}
       </div>
     `;
+
+    contentEl.querySelectorAll('[data-jump-q]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const n = Number(btn.dataset.jumpQ);
+        state.expandedQ.add(n);
+        state.qFilters = { unit: 'all', btl: 'all', marks: 'all', status: 'all' };
+        navigate('questions');
+        setTimeout(() => {
+          const el = document.querySelector(`[data-q="${n}"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      });
+    });
   }
 
   // Global Search
