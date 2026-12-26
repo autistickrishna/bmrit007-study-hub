@@ -477,17 +477,23 @@
         ${isOpen ? `
           <div class="q-answer">
             <div class="q-split">
-              <div class="q-split-main">
-                <p class="q-split-q">Q${q.n}. ${q.q}</p>
+              <div class="q-split-main" style="background:transparent; border:none; padding:0;">
+                <div class="q-zone-question">
+                  <span class="zone-badge z-q">1 · Question</span>
+                  <p class="q-split-q">Q${q.n}. ${q.q}</p>
+                </div>
+
+                <div class="q-flow-connector">↓ Read Explanation First</div>
+
                 <div class="q-decode-box">
                   <div class="q-decode-head">
-                    <span class="q-decode-title">🔎 Question Decode · End-to-End Map</span>
+                    <span class="zone-badge z-exp" style="margin:0;">2 · Explanation (What It’s Asking)</span>
                     <span class="pill pill-co">Command: ${dec.verb}</span>
                   </div>
                   <div class="q-decode-svg">${dec.svg}</div>
                   <div class="q-decode-grid">
                     <div class="q-decode-item">
-                      <strong>What Q${q.n} Is Actually Asking</strong>
+                      <strong>Plain-English Meaning of Q${q.n}</strong>
                       ${dec.asking}
                     </div>
                     <div class="q-decode-item">
@@ -498,18 +504,21 @@
                     </div>
                   </div>
                 </div>
-                ${vis ? `
-                  <div class="q-visual-box">
-                    ${vis.svg}
-                    <div class="q-visual-caption">Visual Model · ${vis.caption}</div>
-                  </div>
-                ` : ''}
-                ${note ? `
-                  <div class="q-full-answer-label">Model Answer (${q.marks} Marks)</div>
-                  <p class="q-split-prose">${note.fullAnswer}</p>
-                ` : ''}
-                <div class="q-split-pts-label">Key Exam Points</div>
-                <ul>${q.pts.map(p => `<li>${p}</li>`).join('')}</ul>
+
+                <div class="q-flow-connector">↓ Write This Answer In The Exam</div>
+
+                <div class="q-zone-answer">
+                  <span class="zone-badge z-ans">3 · Model Answer (${q.marks} Marks — Write This)</span>
+                  ${vis ? `
+                    <div class="q-visual-box" style="background:var(--bg-elevated);">
+                      ${vis.svg}
+                      <div class="q-visual-caption">Answer Diagram · ${vis.caption}</div>
+                    </div>
+                  ` : ''}
+                  ${note ? `<p class="q-split-prose">${note.fullAnswer}</p>` : ''}
+                  <div class="q-split-pts-label" style="color:var(--success);">Key Points To Include</div>
+                  <ul>${q.pts.map(p => `<li>${p}</li>`).join('')}</ul>
+                </div>
               </div>
               <aside class="q-split-side" aria-label="Logic and teaching notes">
                 <div class="q-side-header">Logic &amp; Side Notes</div>

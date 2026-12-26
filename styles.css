@@ -1688,6 +1688,147 @@ body.teach-mode .vc-cue-box {
   }
 }
 
+/* Site-Wide Color-Coded Reading Grammar Legend */
+.color-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 7px 28px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.01em;
+}
+
+.legend-chip i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.legend-chip.l-q i { background: var(--text); }
+.legend-chip.l-exp i { background: var(--purple); }
+.legend-chip.l-ans i { background: var(--success); }
+.legend-chip.l-vc i { background: var(--accent); }
+.legend-chip.l-trap i { background: var(--danger); }
+
+/* Clear Visual Zone Bands inside Q&A + Case Lab */
+.zone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.zone-badge.z-q { background: var(--text); color: var(--bg-elevated); }
+.zone-badge.z-exp { background: var(--purple); color: #fff; }
+.zone-badge.z-ans { background: var(--success); color: #fff; }
+.zone-badge.z-vc { background: var(--accent); color: #fff; }
+.zone-badge.z-trap { background: var(--danger); color: #fff; }
+
+[data-theme="dark"] .zone-badge.z-exp,
+[data-theme="dark"] .zone-badge.z-ans,
+[data-theme="dark"] .zone-badge.z-vc,
+[data-theme="dark"] .zone-badge.z-trap {
+  color: #0d1117;
+}
+
+.q-zone-question {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-left: 5px solid var(--text);
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin-bottom: 12px;
+}
+
+.q-zone-question .q-split-q {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 17.5px;
+}
+
+.q-decode-box {
+  background: color-mix(in srgb, var(--purple-soft) 72%, var(--bg-elevated));
+  border: 1px solid color-mix(in srgb, var(--purple) 35%, var(--border));
+  border-left: 5px solid var(--purple);
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin-bottom: 12px;
+}
+
+.q-zone-answer {
+  background: color-mix(in srgb, var(--success-soft) 68%, var(--bg-elevated));
+  border: 1px solid color-mix(in srgb, var(--success) 38%, var(--border));
+  border-left: 5px solid var(--success);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.q-zone-answer .q-split-prose {
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.q-zone-answer ul li {
+  color: var(--text);
+}
+
+.q-split-side {
+  border-left: 5px solid var(--accent);
+}
+
+.case-model-answer {
+  border-left: 5px solid var(--success);
+  background: color-mix(in srgb, var(--success-soft) 55%, var(--bg-elevated));
+}
+
+.case-step {
+  border-left: 5px solid var(--purple);
+}
+
+.lesson-card {
+  border-left: 4px solid var(--accent);
+}
+
+.q-flow-connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+  margin: -4px 0 8px;
+}
+
+@media (max-width: 720px) {
+  .color-legend-bar {
+    padding: 7px 16px;
+    gap: 8px 12px;
+    font-size: 11px;
+  }
+}
+
 /* Mobile Backdrop */
 .sidebar-backdrop {
   display: none;
