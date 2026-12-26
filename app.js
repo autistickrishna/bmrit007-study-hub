@@ -968,7 +968,16 @@
       <div class="section-block">
         <h3 class="section-title">1. Complete Plain-English Crash Course (Units I → V)</h3>
         <p class="section-desc">Read these 5 cards slowly once (~12 minutes total). No prior studying needed — every term is explained plainly with an exam-ready example.</p>
-        ${zp.crashUnits.map(u => `
+        ${zp.crashUnits.map((u, uIdx) => {
+          const diagMap = ['confidentiality', 'consent', 'release', 'swisscheese', 'stack'];
+          const diagCap = [
+            'Unit I Visual · Why breaking privacy breaks diagnosis & trust',
+            'Unit II Visual · All 5 Gates must pass for consent to be valid',
+            'Unit III Visual · Run these 3 Gates before releasing any medical record',
+            'Unit IV Visual · Layered protocol checks catch near-misses before sentinel harm',
+            'Unit V Visual · Walk all 4 Layers top-to-bottom on Q50 & grand cases'
+          ];
+          return `
           <article class="lesson-card" style="border-left:4px solid var(--accent);">
             <div class="lesson-head" style="margin-bottom:10px;">
               <div>
@@ -976,36 +985,45 @@
                 <h3>${u.title}</h3>
               </div>
             </div>
-            <div class="callout good" style="margin-top:0;">
-              <strong>The Big Idea in 1 Sentence</strong>
+            <div class="callout" style="margin-top:0; border-left:5px solid var(--accent);">
+              <strong>The Big Idea in 1 Sentence (Core Logic)</strong>
               ${u.bigIdea}
+            </div>
+            <div class="diagram-card" style="margin:12px 0; padding:14px 16px;">
+              ${getDiagramSVG(diagMap[uIdx])}
+              <p class="diagram-caption">${diagCap[uIdx]}</p>
             </div>
             <div class="grid-2" style="gap:12px; margin-top:12px;">
               ${u.topics.map(t => `
-                <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:13px 15px;">
-                  <div style="font-weight:700; font-size:14.2px; color:var(--accent); margin-bottom:5px;">${t.name}</div>
-                  <p style="font-size:13.4px; line-height:1.54; margin:0 0 8px; color:var(--text); white-space:pre-line;">${t.plain}</p>
-                  <div style="font-size:12.4px; line-height:1.45; color:var(--text-muted); border-top:1px dashed var(--border-strong); padding-top:6px;">
-                    <strong style="color:var(--warm);">Exam Example:</strong> ${t.example}
+                <div style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+                  <div style="font-weight:700; font-size:14.5px; color:var(--text);">${t.name}</div>
+                  <div style="background:color-mix(in srgb, var(--purple-soft) 70%, var(--bg-elevated)); border-left:4px solid var(--purple); border-radius:0 8px 8px 0; padding:9px 11px;">
+                    <span class="zone-badge z-exp" style="margin-bottom:4px;">Explanation · Read First</span>
+                    <p style="font-size:13.2px; line-height:1.54; margin:0; color:var(--text); white-space:pre-line;">${t.plain}</p>
+                  </div>
+                  <div style="background:color-mix(in srgb, var(--success-soft) 65%, var(--bg-elevated)); border-left:4px solid var(--success); border-radius:0 8px 8px 0; padding:9px 11px;">
+                    <span class="zone-badge z-ans" style="margin-bottom:4px;">Write This / Exam Example</span>
+                    <p style="font-size:12.8px; line-height:1.48; margin:0; color:var(--text);">${t.example}</p>
                   </div>
                 </div>
               `).join('')}
             </div>
           </article>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
 
       <div class="section-block">
         <h3 class="section-title">2. Fill-in-the-Blank Exam Paper Templates</h3>
         <p class="section-desc">Even if you blank out in the exam hall, copy these exact headings and fill them in.</p>
         <div class="grid-2">
-          <div class="card" style="border-top:4px solid var(--success);">
-            <span class="pill pill-lot" style="margin-bottom:8px;">10 Marks · Section A (LOT)</span>
-            <pre style="white-space:pre-wrap; font-family:var(--font-sans); font-size:13.6px; line-height:1.62; margin:6px 0 0; color:var(--text);">${zp.examFillIns.tenMark}</pre>
+          <div class="card" style="border-left:5px solid var(--success); background:color-mix(in srgb, var(--success-soft) 50%, var(--bg-elevated));">
+            <span class="zone-badge z-ans">10 Marks · Section A (LOT)</span>
+            <pre style="white-space:pre-wrap; font-family:var(--font-sans); font-size:13.6px; line-height:1.62; margin:4px 0 0; color:var(--text);">${zp.examFillIns.tenMark}</pre>
           </div>
-          <div class="card" style="border-top:4px solid var(--warm);">
-            <span class="pill pill-hot" style="margin-bottom:8px;">20 Marks · Section B (HOT / Case)</span>
-            <pre style="white-space:pre-wrap; font-family:var(--font-sans); font-size:13.6px; line-height:1.62; margin:6px 0 0; color:var(--text);">${zp.examFillIns.twentyMark}</pre>
+          <div class="card" style="border-left:5px solid var(--accent); background:color-mix(in srgb, var(--accent-soft) 50%, var(--bg-elevated));">
+            <span class="zone-badge z-vc">20 Marks · Section B (HOT / Case)</span>
+            <pre style="white-space:pre-wrap; font-family:var(--font-sans); font-size:13.6px; line-height:1.62; margin:4px 0 0; color:var(--text);">${zp.examFillIns.twentyMark}</pre>
           </div>
         </div>
       </div>
@@ -1037,7 +1055,7 @@
       <div class="section-block">
         <h3 class="section-title">5. Top 8 Red-Pen Traps (Don’t Lose Free Marks)</h3>
         <div class="grid-2">
-          ${traps.map(t => `<div class="callout warn" style="margin:0; font-size:13.5px;">${t}</div>`).join('')}
+          ${traps.map(t => `<div class="callout warn" style="margin:0; font-size:13.5px; border-left:5px solid var(--danger);"><span class="zone-badge z-trap" style="margin-bottom:5px;">Exam Trap · Avoid</span>${t}</div>`).join('')}
         </div>
       </div>
 
