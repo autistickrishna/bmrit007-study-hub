@@ -425,6 +425,7 @@
     const isMastered = state.mastered.has(q.n);
     const isOpen = state.expandedQ.has(q.n);
     const note = (window.QA_NOTES && window.QA_NOTES[q.n]) || null;
+    const vis = window.getQuestionVisual ? window.getQuestionVisual(q.n) : null;
     return `
       <div class="q-card ${isMastered ? 'mastered' : ''}" data-q="${q.n}">
         <div class="q-row">
@@ -445,6 +446,12 @@
             <div class="q-split">
               <div class="q-split-main">
                 <p class="q-split-q">Q${q.n}. ${q.q}</p>
+                ${vis ? `
+                  <div class="q-visual-box">
+                    ${vis.svg}
+                    <div class="q-visual-caption">Visual Model · ${vis.caption}</div>
+                  </div>
+                ` : ''}
                 ${note ? `
                   <div class="q-full-answer-label">Model Answer (${q.marks} Marks)</div>
                   <p class="q-split-prose">${note.fullAnswer}</p>
@@ -718,6 +725,12 @@
               <div class="flash-hint">Click card to reveal thinking trigger &amp; outline</div>
             ` : `
               <div class="flash-back-body">
+                ${window.getQuestionVisual ? `
+                  <div class="q-visual-box" style="margin-bottom:12px;">
+                    ${window.getQuestionVisual(card.n).svg}
+                    <div class="q-visual-caption">${window.getQuestionVisual(card.n).caption}</div>
+                  </div>
+                ` : ''}
                 <div style="font-weight:700; color:var(--accent); margin-bottom:8px;">⚡ ${card.trigger}</div>
                 <ul>${card.pts.map(p => `<li>${p}</li>`).join('')}</ul>
               </div>

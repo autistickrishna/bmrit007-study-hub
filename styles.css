@@ -1448,6 +1448,31 @@ body.teach-mode .vc-cue-box {
   text-decoration: underline;
 }
 
+.q-visual-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px 8px;
+  margin: 0 0 14px;
+  overflow-x: auto;
+}
+
+.q-visual-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  min-width: 440px;
+}
+
+.q-visual-caption {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+  text-align: center;
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+
 @media (max-width: 820px) {
   .q-split {
     grid-template-columns: 1fr;
