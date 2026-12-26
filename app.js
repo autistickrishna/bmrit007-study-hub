@@ -8,7 +8,7 @@
     view: 'home',
     teachMode: localStorage.getItem(TEACH_KEY) === '1',
     mastered: loadMastered(),
-    expandedQ: new Set(),
+    expandedQ: new Set(DATA.questions.map(q => q.n)),
     qFilters: { unit: 'all', btl: 'all', marks: 'all', status: 'all' },
     activeCaseId: DATA.caseLab[0].id,
     revealedSteps: new Set(),
