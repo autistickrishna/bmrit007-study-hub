@@ -422,11 +422,50 @@
     });
   }
 
+  function decodeQuestion(q, note) {
+    const firstWord = (q.q.trim().split(/\s+/)[0] || 'Explain').replace(/[^A-Za-z]/g, '');
+    const map = {
+      Define: ['Give the exact meaning', 'Write a crisp 2-line definition from the root problem + 1 key purpose/example.'],
+      List: ['Give a structured set of items', 'Group items under short memorable headings (e.g., 3 buckets / TRAIT-P / 6 Pillars) with 1 line each.'],
+      Identify: ['Spot and name the key elements', 'Name each required element clearly and explain in 1 line why it belongs there.'],
+      What: ['Define + state its core role', 'Open with a plain-English definition, then state its purpose and main limitation.'],
+      Describe: ['Paint the full picture clearly', 'Explain the concept step by step using a mini diagram, features, and 1 clinical example.'],
+      Explain: ['Show the HOW and WHY', 'Don’t stop at “what” — show cause-and-effect, why it matters, and contrast it with what breaks without it.'],
+      Apply: ['Use the rule inside a real case', 'State the rule/steps first, then map EVERY step directly onto the situation with concrete actions.'],
+      Analyze: ['Break into parts & test each piece', 'Split the scenario into parts (e.g., 4 Ds / 5 Gates / 3 Risk Zones), judge what passed or failed, and explain why.'],
+      Evaluate: ['Weigh both sides & judge', 'Give strengths + risks/limits (including 2nd-order effects like AMR or moral hazard), then give a balanced verdict.'],
+      Assess: ['Run the full integrated check', 'Audit every layer (Consent → Privacy → Docs → Accountability) and justify the safest, most lawful path.']
+    };
+    const [asking, howTo] = map[firstWord] || ['Explain clearly & apply', 'Define from first principles, sketch the visual, list structured points, and tie back to patient safety.'];
+    const lens = note ? (note.source.split('·')[0] || 'First Principles').trim() : 'First Principles';
+    const svg = `
+      <svg viewBox="0 0 600 62" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="qdarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-soft)"/>
+          </marker>
+        </defs>
+        <rect x="4" y="8" width="166" height="46" rx="8" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.4"/>
+        <text x="87" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">VERB: ${firstWord.toUpperCase()}</text>
+        <text x="87" y="43" text-anchor="middle" font-size="9.6" fill="var(--text-muted)">${q.marks}m · ${q.btl} (${q.co})</text>
+        <line x1="170" y1="31" x2="210" y2="31" stroke="var(--text-soft)" stroke-width="1.5" marker-end="url(#qdarr)"/>
+        <rect x="214" y="8" width="172" height="46" rx="8" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="1.4"/>
+        <text x="300" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--purple)">THINKING LENS</text>
+        <text x="300" y="43" text-anchor="middle" font-size="9.6" fill="var(--text)">${lens.slice(0, 26)}</text>
+        <line x1="386" y1="31" x2="426" y2="31" stroke="var(--text-soft)" stroke-width="1.5" marker-end="url(#qdarr)"/>
+        <rect x="430" y="8" width="166" height="46" rx="8" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.4"/>
+        <text x="513" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--success)">ANSWER OUTPUT</text>
+        <text x="513" y="43" text-anchor="middle" font-size="9.6" fill="var(--text)">${q.marks === 20 ? '4-Box / Structured Case' : 'Def + Diagram + Points'}</text>
+      </svg>`;
+    return { verb: firstWord, asking, howTo, svg };
+  }
+
   function renderQuestionCard(q) {
     const isMastered = state.mastered.has(q.n);
     const isOpen = state.expandedQ.has(q.n);
     const note = (window.QA_NOTES && window.QA_NOTES[q.n]) || null;
     const vis = window.getQuestionVisual ? window.getQuestionVisual(q.n) : null;
+    const dec = decodeQuestion(q, note);
     const examPlan = q.marks === 20
       ? `Write 4 clear headed sections: (1) Brief rule/definition + visual box, (2) Apply/analyze every key point directly to the scenario, (3) Address ethical & legal implications, (4) Conclude with concrete justified action.`
       : `Keep it crisp for 10 marks: (1) 2-line root definition, (2) Draw the mini diagram above, (3) Write clean numbered bullet points matching each keyword, (4) End with a 1-line clinical takeaway.`;
@@ -450,6 +489,23 @@
             <div class="q-split">
               <div class="q-split-main">
                 <p class="q-split-q">Q${q.n}. ${q.q}</p>
+                <div class="q-decode-box">
+                  <div class="q-decode-head">
+                    <span class="q-decode-title">🔎 Question Decode · End-to-End Map</span>
+                    <span class="pill pill-co">Command: ${dec.verb}</span>
+                  </div>
+                  <div class="q-decode-svg">${dec.svg}</div>
+                  <div class="q-decode-grid">
+                    <div class="q-decode-item">
+                      <strong>What This Question Is Asking</strong>
+                      ${dec.asking}
+                    </div>
+                    <div class="q-decode-item">
+                      <strong>How To Answer It</strong>
+                      ${dec.howTo}
+                    </div>
+                  </div>
+                </div>
                 ${vis ? `
                   <div class="q-visual-box">
                     ${vis.svg}
