@@ -122,6 +122,11 @@
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.view === view);
     });
+    document.querySelectorAll('.mbn-btn').forEach(btn => {
+      const k = btn.dataset.mbn;
+      const isUnitMatch = k === 'units' && view.startsWith('unit-');
+      btn.classList.toggle('active', k === view || isUnitMatch);
+    });
     if (view === 'flashcards') rebuildFlashDeck();
     render();
     closeSidebar();
@@ -132,6 +137,21 @@
     const btn = e.target.closest('.nav-item');
     if (btn) navigate(btn.dataset.view);
   });
+
+  const mbn = document.getElementById('mobile-bottom-nav');
+  if (mbn) {
+    mbn.addEventListener('click', (e) => {
+      const btn = e.target.closest('.mbn-btn');
+      if (!btn) return;
+      const target = btn.dataset.mbn;
+      if (target === 'units') {
+        sidebar.classList.add('open');
+        backdrop.classList.add('open');
+      } else {
+        navigate(target);
+      }
+    });
+  }
 
   document.getElementById('reset-progress-btn').addEventListener('click', () => {
     if (confirm('Reset all mastered question checkmarks?')) {

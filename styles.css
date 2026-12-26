@@ -1829,6 +1829,192 @@ body.teach-mode .vc-cue-box {
   }
 }
 
+/* Phone-First Ergonomics & Bottom Navigation */
+html, body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.diagram-card,
+.q-visual-box,
+.q-decode-svg,
+.table-wrap {
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .color-legend-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 7px 12px;
+    gap: 14px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .color-legend-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .content {
+    padding: 16px 12px calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero {
+    padding: 18px 16px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+
+  .hero h2 {
+    font-size: 24px;
+  }
+
+  .hero p.lead {
+    font-size: 14.5px;
+  }
+
+  .lesson-card,
+  .card,
+  .case-model-answer {
+    padding: 15px 14px;
+    border-radius: 12px;
+  }
+
+  .q-row {
+    padding: 12px 13px;
+    gap: 10px;
+  }
+
+  .q-answer {
+    padding: 12px;
+  }
+
+  .q-zone-question,
+  .q-decode-box,
+  .q-zone-answer,
+  .q-split-side,
+  .q-full-tailored {
+    padding: 12px;
+  }
+
+  .q-split-q {
+    font-size: 15.5px;
+  }
+
+  .q-toggle,
+  .btn-primary,
+  .btn-secondary,
+  .filter-select,
+  .case-tab {
+    min-height: 40px;
+  }
+
+  .filters-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .filters-bar .btn-secondary {
+    margin-left: 0 !important;
+  }
+
+  .case-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .case-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .diagram-card::after,
+  .q-visual-box::after {
+    content: "← Swipe diagram →";
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    color: var(--text-soft);
+    margin-top: 4px;
+    font-family: var(--font-mono);
+  }
+
+  .flashcard {
+    min-height: 250px;
+    padding: 18px 16px;
+  }
+
+  .flash-front-q {
+    font-size: 19px;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: color-mix(in srgb, var(--bg-elevated) 95%, transparent);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  .mbn-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    padding: 5px 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  .mbn-btn span {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .mbn-btn small {
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  .mbn-btn.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+}
+
 /* Mobile Backdrop */
 .sidebar-backdrop {
   display: none;

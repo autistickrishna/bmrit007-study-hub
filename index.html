@@ -2,12 +2,12 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BMRIT007 · Medical Law & Ethics — Interactive Study Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <div class="app-shell">
@@ -130,14 +130,23 @@
         <!-- Views rendered dynamically by app.js -->
       </main>
     </div>
+
+    <!-- Phone Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Quick mobile navigation">
+      <button class="mbn-btn active" data-mbn="home"><span>◈</span><small>Home</small></button>
+      <button class="mbn-btn" data-mbn="units"><span>☰</span><small>Units</small></button>
+      <button class="mbn-btn" data-mbn="questions"><span>?</span><small>Q&amp;A</small></button>
+      <button class="mbn-btn" data-mbn="caselab"><span>⊞</span><small>Cases</small></button>
+      <button class="mbn-btn" data-mbn="cheatsheet"><span>⚡</span><small>Exam</small></button>
+    </nav>
   </div>
 
-  <script src="data.js?v=13"></script>
-  <script src="qa_notes.js?v=13"></script>
-  <script src="question_guides.js?v=13"></script>
-  <script src="caselab_notes.js?v=13"></script>
-  <script src="cheatsheet_data.js?v=13"></script>
-  <script src="visuals.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="data.js?v=14"></script>
+  <script src="qa_notes.js?v=14"></script>
+  <script src="question_guides.js?v=14"></script>
+  <script src="caselab_notes.js?v=14"></script>
+  <script src="cheatsheet_data.js?v=14"></script>
+  <script src="visuals.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
