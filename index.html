@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMRIT007 · Medical Law & Ethics — Interactive Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <div class="sidebar-brand">
+        <div class="brand-badge">BMRIT007</div>
+        <div>
+          <h1 class="brand-title">Medical Law &amp; Ethics</h1>
+          <p class="brand-sub">First Principles · Systems Hub</p>
+        </div>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>Overall Mastery</span>
+          <strong id="progress-pct">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <p class="progress-meta" id="progress-meta">0 of 50 questions mastered</p>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <div class="nav-group-label">Foundation</div>
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">◈</span>
+          <span>Master Engine</span>
+        </button>
+
+        <div class="nav-group-label">Course Units</div>
+        <button class="nav-item" data-view="unit-1">
+          <span class="nav-num">I</span>
+          <span>Ethics &amp; Conduct</span>
+          <span class="nav-co">CO1</span>
+        </button>
+        <button class="nav-item" data-view="unit-2">
+          <span class="nav-num">II</span>
+          <span>Rights, Consent &amp; EOL</span>
+          <span class="nav-co">CO2</span>
+        </button>
+        <button class="nav-item" data-view="unit-3">
+          <span class="nav-num">III</span>
+          <span>MLC &amp; Records</span>
+          <span class="nav-co">CO3</span>
+        </button>
+        <button class="nav-item" data-view="unit-4">
+          <span class="nav-num">IV</span>
+          <span>Accountability &amp; Safety</span>
+          <span class="nav-co">CO4</span>
+        </button>
+        <button class="nav-item" data-view="unit-5">
+          <span class="nav-num">V</span>
+          <span>Integrated Judgment</span>
+          <span class="nav-co">CO5</span>
+        </button>
+
+        <div class="nav-group-label">Active Practice</div>
+        <button class="nav-item" data-view="questions">
+          <span class="nav-icon">☰</span>
+          <span>50-Question Bank</span>
+        </button>
+        <button class="nav-item" data-view="caselab">
+          <span class="nav-icon">⊞</span>
+          <span>20-Mark Case Lab</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">⧉</span>
+          <span>Active Recall Cards</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-subtle" id="reset-progress-btn" title="Reset saved progress">Reset Progress</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            id="global-search"
+            placeholder="Search topics, principles, Q1–Q50, traps..."
+            aria-label="Search study hub"
+          />
+          <kbd class="search-kbd">/</kbd>
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="teach-toggle-btn" id="teach-toggle" aria-pressed="false" title="Toggle VC Screen-Share & Presenter Cues">
+            <span>🎙</span>
+            <span id="teach-label">VC Teach Mode</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span id="theme-icon">☾</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="content" tabindex="-1">
+        <!-- Views rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="qa_notes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
