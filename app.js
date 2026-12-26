@@ -253,6 +253,7 @@
     if (state.view === 'questions') return renderQuestions();
     if (state.view === 'caselab') return renderCaseLab();
     if (state.view === 'flashcards') return renderFlashcards();
+    if (state.view === 'cheatsheet') return renderCheatSheet();
   }
 
   function renderHome() {
@@ -848,6 +849,147 @@
         renderFlashcards();
       });
     }
+  }
+
+  function renderCheatSheet() {
+    const mnemonics = [
+      { tag: 'Unit I · Ethics', name: '4 Principles', formula: 'Autonomy · Beneficence · Non-Maleficence · Justice' },
+      { tag: 'Unit I · Conduct', name: '6 Pillars', formula: 'Competence · Welfare First · Integrity · Respect · Privacy · Accountability' },
+      { tag: 'Unit I · Liability', name: 'The 4 Ds', formula: 'Duty → Dereliction (breach) → Direct Causation → Damages' },
+      { tag: 'Unit II · Consent', name: '5-Gate Test', formula: 'Capacity → Disclosure → Understanding → Voluntariness → Authorization' },
+      { tag: 'Unit III · MLC', name: 'TRAIT-P', formula: 'Trauma/RTA · Rape/abuse · Assault · Intoxication · Terminal/unnatural · Prof.' },
+      { tag: 'Unit III · Docs', name: 'A-C-T-I-O-N', formula: 'Accurate · Complete · Timely · Intact (no whitener) · Origin/Custody · Named' },
+      { tag: 'Unit III · Privacy', name: '3-Gate Release', formula: '1. Patient? → 2. Written Consent? → 3. Court Order / Law? → Else REFUSE' },
+      { tag: 'Unit IV · Safety', name: 'Swiss Cheese', formula: 'SOP (2-ID) → Checklist → Team Time-Out → Near-Miss caught before Sentinel' }
+    ];
+
+    const contrasts = [
+      ['Law vs. Ethics', 'Minimum enforceable floor (statutes/penalties)', 'Higher moral standard (what a good clinician owes)'],
+      ['Negligence vs. Malpractice', 'Broader; usually unintentional breach (4 Ds)', 'Professional subset; gross, unethical, or willful breach/fraud'],
+      ['Active vs. Passive Euthanasia', 'Deliberate act to end life (Illegal in India)', 'Withdraw/withhold futile life support (safeguards/living will)'],
+      ['Palliative Care vs. Euthanasia', 'Relieves pain & distress; never intends death', 'Always ethical standard when cure is impossible'],
+      ['Container vs. Data Ownership', 'Original chart/film/server → HOSPITAL', 'Health info inside & copy access → PATIENT'],
+      ['Near-Miss vs. Sentinel Event', 'Caught BEFORE reaching patient (zero harm)', 'Reaches patient; death or serious permanent injury'],
+      ['Protocols vs. Indemnity', 'Steering wheel (proactively prevents error)', 'Seatbelt (reactively covers residual legal/financial risk)']
+    ];
+
+    const traps = [
+      '<strong>Confirming admission leaks privacy:</strong> Never say “Yes, he’s admitted, I just can’t share his scan.” Refuse neutrally without confirming.',
+      '<strong>A signature ≠ valid consent:</strong> If ANY of the 5 gates fails (jargon, rush, no alternatives, family pressure), the signed form is INVALID.',
+      '<strong>Bad outcome ≠ negligence:</strong> You must prove all 4 Ds (Duty, Dereliction, Direct cause, Damages).',
+      '<strong>Never use whitener / backdate MLC notes:</strong> Use a single strikethrough + initial + date/time. Tampering implies fraud.',
+      '<strong>A lawyer’s letter ≠ court order:</strong> Privileged communication yields only to patient consent, valid court order, mandatory law, or imminent grave harm.',
+      '<strong>Irrational drug harm has 2 victims:</strong> Today’s patient (ADR/cost) AND future society (Antimicrobial Resistance — AMR).',
+      '<strong>Indemnity never covers fraud:</strong> Insurance excludes intentional/criminal acts and never saves your license or reputation.',
+      '<strong>Step 1 after a clinical error:</strong> Always STABILIZE the patient first — paperwork, reporting, and RCA come after rescue.'
+    ];
+
+    contentEl.innerHTML = `
+      <div class="hero" style="border-left:5px solid var(--warm);">
+        <span class="eyebrow" style="background:var(--warm-soft); color:var(--warm);">⚡ 15-Minute Emergency Survival Sheet</span>
+        <h2>Just Before Exam — Quick Master Guide</h2>
+        <p class="lead">Even if you study <strong>nothing else</strong>, read this single page from top to bottom. It compresses all 5 Units, every mnemonic, every contrast table, both exam templates, and all 50 question hooks onto one screen.</p>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title">1. The Whole Subject in 3 Sentences</h3>
+        <div class="grid-3">
+          ${DATA.firstPrinciples.map(fp => `
+            <div class="card">
+              <span class="fp-tag">${fp.id}</span>
+              <h3>${fp.title}</h3>
+              <p>${fp.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title">2. All 8 Must-Know Mnemonics</h3>
+        <div class="grid-2">
+          ${mnemonics.map(m => `
+            <div class="card" style="padding:14px 16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                <strong style="font-size:15px; color:var(--accent);">${m.name}</strong>
+                <span class="pill pill-co">${m.tag}</span>
+              </div>
+              <p style="margin:0; font-size:13.5px; color:var(--text);">${m.formula}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title">3. Universal Exam Answer Templates</h3>
+        <div class="grid-2">
+          <div class="card" style="border-top:4px solid var(--success);">
+            <span class="pill pill-lot" style="margin-bottom:8px;">10 Marks · Section A (LOT)</span>
+            <h3>4-Line Formula</h3>
+            <ol style="margin:8px 0 0; padding-left:18px; font-size:14px; line-height:1.6;">
+              <li><strong>Define from root problem</strong> (2 crisp lines).</li>
+              <li><strong>Draw 1 tiny mini-diagram</strong> (cross / flow / 3-bucket).</li>
+              <li><strong>Write 4–6 labeled bullet points</strong> using the mnemonic.</li>
+              <li><strong>End with a 1-line clinical example / takeaway</strong>.</li>
+            </ol>
+          </div>
+          <div class="card" style="border-top:4px solid var(--warm);">
+            <span class="pill pill-hot" style="margin-bottom:8px;">20 Marks · Section B (HOT / Case)</span>
+            <h3>4-Box Universal Solver</h3>
+            <ol style="margin:8px 0 0; padding-left:18px; font-size:14px; line-height:1.6;">
+              <li><strong>Box 1 — Facts &amp; Conflict:</strong> Name the exact tension/stakes.</li>
+              <li><strong>Box 2 — Principles:</strong> Autonomy, Beneficence, Non-Maleficence, Justice.</li>
+              <li><strong>Box 3 — Legal / Protocol Rule:</strong> 4 Ds / 5 Gates / A-C-T-I-O-N / THOTA / Release Gate.</li>
+              <li><strong>Box 4 — Action + Justification:</strong> Step-by-step fix + record/escalate.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title">4. Must-Not-Confuse Contrast Table</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Pair</th><th>First Concept</th><th>Second Concept</th></tr></thead>
+            <tbody>
+              ${contrasts.map(c => `<tr><td><strong>${c[0]}</strong></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title">5. Top 8 Red-Pen Traps to Avoid</h3>
+        <div class="grid-2">
+          ${traps.map(t => `
+            <div class="callout warn" style="margin:0; font-size:13.5px;">${t}</div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title">6. Rapid-Fire 50-Question Index (All 5 Units)</h3>
+        <p class="section-desc">Cover the right column with your hand and say the answer aloud in 5 seconds per question.</p>
+        ${[1, 2, 3, 4, 5].map(u => {
+          const qs = DATA.questions.filter(q => q.unit === u);
+          return `
+            <div class="table-wrap" style="margin-bottom:14px;">
+              <table>
+                <thead><tr><th style="width:68px;">Unit ${['I','II','III','IV','V'][u-1]}</th><th>Question</th><th style="width:36%;">1-Line Answer Hook</th></tr></thead>
+                <tbody>
+                  ${qs.map(q => `
+                    <tr>
+                      <td><strong>Q${q.n}</strong> <span style="font-size:11px; color:var(--text-soft);">(${q.marks}m)</span></td>
+                      <td>${q.q}</td>
+                      <td style="color:var(--accent); font-weight:500;">${q.trigger}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
   }
 
   // Global Search
