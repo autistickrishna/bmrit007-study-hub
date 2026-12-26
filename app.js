@@ -426,6 +426,9 @@
     const isOpen = state.expandedQ.has(q.n);
     const note = (window.QA_NOTES && window.QA_NOTES[q.n]) || null;
     const vis = window.getQuestionVisual ? window.getQuestionVisual(q.n) : null;
+    const examPlan = q.marks === 20
+      ? `Write 4 clear headed sections: (1) Brief rule/definition + visual box, (2) Apply/analyze every key point directly to the scenario, (3) Address ethical & legal implications, (4) Conclude with concrete justified action.`
+      : `Keep it crisp for 10 marks: (1) 2-line root definition, (2) Draw the mini diagram above, (3) Write clean numbered bullet points matching each keyword, (4) End with a 1-line clinical takeaway.`;
     return `
       <div class="q-card ${isMastered ? 'mastered' : ''}" data-q="${q.n}">
         <div class="q-row">
@@ -458,7 +461,6 @@
                 ` : ''}
                 <div class="q-split-pts-label">Key Exam Points</div>
                 <ul>${q.pts.map(p => `<li>${p}</li>`).join('')}</ul>
-                <button class="copy-outline-btn" data-copy="${q.n}">⧉ Copy Full Q&amp;A Note</button>
               </div>
               <aside class="q-split-side" aria-label="Logic and teaching notes">
                 <div class="q-side-header">Logic &amp; Side Notes</div>
@@ -485,6 +487,29 @@
                 ` : ''}
               </aside>
             </div>
+
+            ${note ? `
+              <section class="q-full-tailored" aria-label="Full tailored study note for Q${q.n}">
+                <div class="q-tailored-head">
+                  <span class="q-tailored-title">Full Tailored Q&amp;A Study Note · Q${q.n}</span>
+                  <span class="pill ${q.btl === 'HOT' ? 'pill-hot' : 'pill-lot'}">${q.marks} Marks · ${q.btl} · ${q.co}</span>
+                </div>
+                <div class="q-tailored-grid">
+                  <div class="q-tailored-block full-span">
+                    <span class="q-tailored-block-label">Step-by-Step Answer Flow (How to Write It in the Exam)</span>
+                    <ol>${q.pts.map(p => `<li>${p}</li>`).join('')}</ol>
+                  </div>
+                  <div class="q-tailored-block">
+                    <span class="q-tailored-block-label">Exam Structure Tip</span>
+                    <p>${examPlan}</p>
+                  </div>
+                  <div class="q-tailored-block">
+                    <span class="q-tailored-block-label">One-Line Closing Takeaway</span>
+                    <p><strong>${q.trigger}</strong></p>
+                  </div>
+                </div>
+              </section>
+            ` : ''}
           </div>
         ` : ''}
       </div>
@@ -507,26 +532,6 @@
         if (state.expandedQ.has(n)) state.expandedQ.delete(n);
         else state.expandedQ.add(n);
         render();
-      });
-    });
-    contentEl.querySelectorAll('[data-copy]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const n = Number(btn.dataset.copy);
-        const item = DATA.questions.find(x => x.n === n);
-        const note = (window.QA_NOTES && window.QA_NOTES[n]) || null;
-        if (!item) return;
-        const lines = [
-          `Q${item.n} (${item.co}, ${item.marks}m, ${item.btl}): ${item.q}`,
-          note ? `Source: ${note.source}` : '',
-          `Trigger: ${item.trigger}`,
-          note ? `\nAnswer Note:\n${note.fullAnswer}` : '',
-          `\nKey Points:\n${item.pts.map(p => '- ' + p).join('\n')}`,
-          note ? `\nVC Explanation:\n${note.vcExplain}\n\nExam Trap:\n${note.trap}` : ''
-        ].filter(Boolean);
-        navigator.clipboard?.writeText(lines.join('\n')).then(() => {
-          btn.textContent = '✓ Copied Full Note!';
-          setTimeout(() => (btn.textContent = '⧉ Copy Full Q&A Note'), 1400);
-        });
       });
     });
     contentEl.querySelectorAll('.q-source-link[data-nav]').forEach(btn => {
