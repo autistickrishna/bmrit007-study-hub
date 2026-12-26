@@ -442,36 +442,41 @@
         </div>
         ${isOpen ? `
           <div class="q-answer">
-            <div class="q-answer-grid">
-              ${note ? `
-                <div class="q-source-bar">
-                  <span><strong>📍 Comes from:</strong> ${note.source}</span>
-                  <button class="q-source-link" data-nav="${note.sourceUnit}">Open Source Lesson →</button>
-                </div>
-              ` : ''}
-              <div class="trigger">⚡ Thinking Trigger: ${q.trigger}</div>
-              ${note ? `
-                <div class="q-full-answer">
-                  <div class="q-full-answer-label">Complete Model Answer Note (${q.marks} Marks)</div>
-                  ${note.fullAnswer}
-                </div>
-              ` : ''}
-              <ul>${q.pts.map(p => `<li>${p}</li>`).join('')}</ul>
-              ${note ? `
-                <div class="q-note-row">
-                  <div class="q-note-vc">
-                    <span class="q-note-label">🎙 How to Explain on VC</span>
-                    ${note.vcExplain}
-                  </div>
-                  <div class="q-note-trap">
-                    <span class="q-note-label">⚠ Red-Pen Exam Trap</span>
-                    ${note.trap}
-                  </div>
-                </div>
-              ` : ''}
-              <div>
+            <div class="q-split">
+              <div class="q-split-main">
+                <p class="q-split-q">Q${q.n}. ${q.q}</p>
+                ${note ? `
+                  <div class="q-full-answer-label">Model Answer (${q.marks} Marks)</div>
+                  <p class="q-split-prose">${note.fullAnswer}</p>
+                ` : ''}
+                <div class="q-split-pts-label">Key Exam Points</div>
+                <ul>${q.pts.map(p => `<li>${p}</li>`).join('')}</ul>
                 <button class="copy-outline-btn" data-copy="${q.n}">⧉ Copy Full Q&amp;A Note</button>
               </div>
+              <aside class="q-split-side" aria-label="Logic and teaching notes">
+                <div class="q-side-header">Logic &amp; Side Notes</div>
+                ${note ? `
+                  <div class="q-side-box">
+                    <span class="q-side-label">📍 Derived From</span>
+                    <div>${note.source}</div>
+                    <button class="q-source-link" data-nav="${note.sourceUnit}">Open Source Lesson →</button>
+                  </div>
+                ` : ''}
+                <div class="q-side-box trigger-box">
+                  <span class="q-side-label">⚡ Core Logic / Trigger</span>
+                  ${q.trigger}
+                </div>
+                ${note ? `
+                  <div class="q-side-box vc-box">
+                    <span class="q-side-label">🎙 How to Explain on VC</span>
+                    ${note.vcExplain}
+                  </div>
+                  <div class="q-side-box trap-box">
+                    <span class="q-side-label">⚠ Red-Pen Exam Trap</span>
+                    ${note.trap}
+                  </div>
+                ` : ''}
+              </aside>
             </div>
           </div>
         ` : ''}

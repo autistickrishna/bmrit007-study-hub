@@ -1305,27 +1305,135 @@ body.teach-mode .vc-cue-box {
   }
 }
 
-.q-answer-grid {
+.q-answer {
+  padding: 18px 20px 20px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.q-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.q-split-main {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.q-split-q {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.q-split-main .q-full-answer-label {
+  margin-bottom: 6px;
+}
+
+.q-split-prose {
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.q-split-pts-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+  margin: 12px 0 6px;
+}
+
+.q-split-main ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.q-split-main li {
+  margin-bottom: 5px;
+  font-size: 13.8px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.q-split-side {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  background: color-mix(in srgb, var(--bg-elevated) 72%, var(--accent-soft));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
 }
 
-.q-source-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--text-muted);
+.q-side-header {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.q-side-box {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 7px 11px;
+  padding: 9px 11px;
+  font-size: 12.8px;
+  line-height: 1.48;
+  color: var(--text);
 }
 
+.q-side-box.trigger-box {
+  border-left: 3px solid var(--purple);
+  background: var(--purple-soft);
+}
+
+.q-side-box.vc-box {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.q-side-box.trap-box {
+  border-left: 3px solid var(--danger);
+  background: var(--danger-soft);
+}
+
+.q-side-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 3px;
+  color: var(--text-muted);
+}
+
+.q-side-box.trigger-box .q-side-label { color: var(--purple); }
+.q-side-box.vc-box .q-side-label { color: var(--accent); }
+.q-side-box.trap-box .q-side-label { color: var(--danger); }
+
 .q-source-link {
+  display: inline-flex;
+  margin-top: 6px;
   background: none;
   border: none;
   color: var(--accent);
@@ -1340,65 +1448,8 @@ body.teach-mode .vc-cue-box {
   text-decoration: underline;
 }
 
-.q-full-answer {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 12px 14px;
-  font-size: 14px;
-  line-height: 1.58;
-  color: var(--text);
-}
-
-.q-full-answer-label {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent);
-  margin-bottom: 5px;
-}
-
-.q-note-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.q-note-trap {
-  background: var(--danger-soft);
-  border-left: 3px solid var(--danger);
-  border-radius: 0 8px 8px 0;
-  padding: 9px 12px;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.q-note-vc {
-  background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  padding: 9px 12px;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.q-note-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 3px;
-}
-
-.q-note-trap .q-note-label { color: var(--danger); }
-.q-note-vc .q-note-label { color: var(--accent); }
-
-@media (max-width: 720px) {
-  .q-note-row {
+@media (max-width: 820px) {
+  .q-split {
     grid-template-columns: 1fr;
   }
 }
